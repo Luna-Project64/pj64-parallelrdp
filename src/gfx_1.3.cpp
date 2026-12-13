@@ -42,6 +42,10 @@
 #include <optional>
 #include <string>
 
+#ifdef DOWS
+#define vsprintf_s vsnprintf
+#endif
+
 static bool m_romopened = false;
 static bool warn_hle = false;
 GFX_INFO gfx;
@@ -81,7 +85,11 @@ static void msg_debug(const char* err, ...)
     va_start(arg, err);
     char buf[MSG_BUFFER_LEN];
     vsprintf_s(buf, sizeof(buf), err, arg);
+#ifdef DOWS
+    strcat(buf, "\n");
+#else
     strcat_s(buf, sizeof(buf), "\n");
+#endif
     OutputDebugStringA(buf);
     va_end(arg);
 }
@@ -402,6 +410,27 @@ EXPORT void CALL FBRead(DWORD addr)
 EXPORT void CALL FBGetFrameBufferInfo(void *pinfo)
 {
 }
+
+#ifdef DOWS
+#include <dlfcn.h>
+#include <stdlib.h>
+
+extern BOOL WINAPI DllMain( HINSTANCE hinst, DWORD reason, LPVOID reserved );
+
+extern "C" void dows_dll_register(const char* name, void* dllMain, HMODULE hm);
+
+__attribute__((visibility("hidden"))) IMAGE_DOS_HEADER __ImageBase;
+
+__attribute__((constructor))
+static void _enter()
+{
+    Dl_info info;
+    if (!dladdr((void *)_enter, &info))
+        abort();
+
+    dows_dll_register(info.dli_fname, (void*) DllMain, (HMODULE) &__ImageBase);
+}
+#endif
 
 EXPORT BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserved)
 {

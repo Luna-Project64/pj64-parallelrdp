@@ -30,6 +30,10 @@
 
 #include <Windows.h>
 
+#ifdef DOWS
+#define vsprintf_s vsnprintf
+#endif
+
 extern bool parallel_retro_init_vulkan(void);
 
 retro_log_printf_t log_cb;

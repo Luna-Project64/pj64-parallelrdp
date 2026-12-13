@@ -19,6 +19,8 @@
 #include "vulkan_common.h"
 #include "slang_reflection.h"
 
+#include <math.h>
+
 #include <functional>
 #include <memory>
 #include <vector>

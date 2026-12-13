@@ -17,7 +17,11 @@ void ini_init()
 
 	if (*gPluginConfigDir)
 	{
+#ifdef DOWS
+		strncpy(ini_file, gPluginConfigDir, sizeof(ini_file));
+#else
 		strncpy_s(ini_file, sizeof(ini_file), gPluginConfigDir, MAX_PATH);
+#endif
 	}
 	else
 	{
@@ -36,7 +40,7 @@ void ini_init()
 bool ini_set_value(const char* key, int value)
 {
 	char num_str[10];
-	itoa(value, num_str, 10);
+	sprintf(num_str, "%d", value);
     return WritePrivateProfileStringA("Settings", key, num_str, ini_file);
 }
 

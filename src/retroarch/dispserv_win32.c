@@ -19,7 +19,6 @@
 #include <objbase.h>
 #include <initguid.h>
 #include <windows.h>
-#include <ntverp.h>
 #include <string.h>
 #include <stdio.h>
 

@@ -16,6 +16,11 @@
 #include "win32_common.h"
 
 #include "retroarch.h"
+#include <math.h>
+
+#ifndef MAX_MONITORS
+#define MAX_MONITORS 128
+#endif
 
 typedef struct ui_window_win32
 {

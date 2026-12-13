@@ -19,6 +19,8 @@
 #include <unordered_map>
 #include <string>
 
+#include <stdint.h>
+
 /* Textures with built-in meaning. */
 enum slang_texture_semantic
 {
