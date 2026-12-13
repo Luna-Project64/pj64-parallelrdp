@@ -54,16 +54,10 @@ configure_file(${SRC_DIR}/git.h.in ${GEN_DIR}/git.h @ONLY)
 file(READ ${PRDP_DIR}/util/bitops.hpp PATCHED_BITOPS)
 string(REGEX REPLACE "#define __GNUC__[ \\t]*\r?\n" "" PATCHED_BITOPS "${PATCHED_BITOPS}")
 file(WRITE ${GEN_DIR}/overlay/bitops.hpp "${PATCHED_BITOPS}")
-file(READ ${PRDP_DIR}/volk/volk.h PATCHED_VOLK)
-string(REPLACE "typedef unsigned long DWORD;" "typedef unsigned int DWORD;" PATCHED_VOLK "${PATCHED_VOLK}")
-file(WRITE ${GEN_DIR}/overlay/volk.h "${PATCHED_VOLK}")
 file(WRITE ${GEN_DIR}/prdp.yaml
 "{ 'version': 0, 'roots': [
   { 'name': '${PRDP_DIR}/util', 'type': 'directory', 'contents': [
-    { 'name': 'bitops.hpp', 'type': 'file', 'external-contents': '${GEN_DIR}/overlay/bitops.hpp' } ] },
-  { 'name': '${PRDP_DIR}/volk', 'type': 'directory', 'contents': [
-    { 'name': 'volk.h', 'type': 'file', 'external-contents': '${GEN_DIR}/overlay/volk.h' } ] }
-] }\n")
+    { 'name': 'bitops.hpp', 'type': 'file', 'external-contents': '${GEN_DIR}/overlay/bitops.hpp' } ] },] }\n")
 
 set(COMMON_COMPILE_OPTIONS
     -mssse3 -msse4.2

@@ -40,8 +40,8 @@
 #include "win32_common.h"
 #include "retroarch.h"
 
-#ifdef __ITaskbarList3_INTERFACE_DEFINED__
-#define HAS_TASKBAR_EXT
+// #ifdef __ITaskbarList3_INTERFACE_DEFINED__
+// #define HAS_TASKBAR_EXT
 
 /* MSVC really doesn't want CINTERFACE to be used
  * with shobjidl for some reason, but since we use C++ mode,
@@ -54,7 +54,7 @@
 #define ITaskbarList3_SetProgressValue(a, b, c, d) (a)->SetProgressValue(b, c, d)
 #endif
 
-#endif
+// #endif
 
 typedef struct
 {

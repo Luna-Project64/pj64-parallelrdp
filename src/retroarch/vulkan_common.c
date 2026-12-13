@@ -2224,7 +2224,7 @@ bool vulkan_surface_create(gfx_ctx_vulkan_data_t* vk,
 #endif
     break;
     case VULKAN_WSI_WIN32:
-#ifdef _WIN32
+#if defined(_WIN32) || defined(DOWS)
     {
         VkWin32SurfaceCreateInfoKHR surf_info;
         memset(&surf_info, 0, sizeof(surf_info));
@@ -3076,7 +3076,7 @@ bool vulkan_create_swapchain(gfx_ctx_vulkan_data_t* vk,
     info.imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT
         | VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
 
-#ifdef _WIN32
+#if defined(_WIN32) || defined(DOWS)
     /* On Windows, do not try to reuse the swapchain.
      * It causes a lot of issues on nVidia for some reason. */
     info.oldSwapchain = VK_NULL_HANDLE;
@@ -3091,7 +3091,7 @@ bool vulkan_create_swapchain(gfx_ctx_vulkan_data_t* vk,
         return false;
     }
 
-#ifndef _WIN32
+#if !defined(_WIN32) && !defined(DOWS)
     if (old_swapchain != VK_NULL_HANDLE)
         vkDestroySwapchainKHR(vk->context.device, old_swapchain, NULL);
 #endif
