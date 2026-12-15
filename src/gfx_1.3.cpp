@@ -121,14 +121,25 @@ static bool is_valid_ptr(void *ptr, uint32_t bytes)
     return true;
 }
 
+static uint32_t query_rdram_size_setting(void);
+
 void plugin_init(void)
 {
-    rdram_size = 0x800000;
-    // Zilmar's API doesn't provide a way to check the amount of RDRAM available.
-    // It can only be 4 MiB or 8 MiB, so check if the last 16 bytes of the provided
-    // buffer in the 8 MiB range are valid. If not, it must be 4 MiB.
-    if (!is_valid_ptr(&gfx.RDRAM[0x7f0000], 16)) {
-        rdram_size /= 2;
+    rdram_size = query_rdram_size_setting();
+    if (!rdram_size)
+    {
+#ifdef DOWS
+        // Logic with is_valid_ptr does not work for some reason. Thankfully we never hit it anyways.
+        abort();
+#else
+        rdram_size = 0x800000;
+        // Zilmar's API doesn't provide a way to check the amount of RDRAM available.
+        // It can only be 4 MiB or 8 MiB, so check if the last 16 bytes of the provided
+        // buffer in the 8 MiB range are valid. If not, it must be 4 MiB.
+        if (!is_valid_ptr(&gfx.RDRAM[0x7f0000], 16)) {
+            rdram_size /= 2;
+        }
+#endif
     }
 }
 
@@ -443,6 +454,7 @@ extern "C" char gPluginConfigDir[MAX_PATH]{};
 namespace Zilmar
 {
     short Set_GraphicsHle = 0;
+    short Set_RdramSize = 0;
     short Set_PluginConfigDir = 0;
     enum SettingLocation
     {
@@ -521,6 +533,7 @@ extern "C" EXPORT void CALL SetSettingInfo2(Zilmar::PLUGIN_SETTINGS2* info)
 extern "C" EXPORT void CALL PluginLoaded(void)
 {
     Zilmar::Set_GraphicsHle = Zilmar::FindSystemSettingId("HLE GFX Plugin");
+    Zilmar::Set_RdramSize = Zilmar::FindSystemSettingId("RDRamSize");
 	int pluginConfigDir = Zilmar::FindSystemSettingId("Config Base Dir");
     if (pluginConfigDir)
     {
@@ -528,6 +541,13 @@ extern "C" EXPORT void CALL PluginLoaded(void)
         if (!cfg)
     		*gPluginConfigDir = '\0';
     }
+}
+
+static uint32_t query_rdram_size_setting(void)
+{
+    if (!Zilmar::Set_RdramSize)
+        return 0;
+    return Zilmar::GetSystemSetting(Zilmar::Set_RdramSize);
 }
 
 extern "C" void win32_set_render_window_api(void*);

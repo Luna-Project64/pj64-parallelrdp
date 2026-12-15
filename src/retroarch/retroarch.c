@@ -48,8 +48,9 @@ void retro_log(enum retro_log_level level, const char* fmt, ...)
 	va_list va;
 	va_start(va, fmt);
     char buf[512];
-    sprintf(buf, fmt, va);
+    vsnprintf(buf, sizeof(buf), fmt, va);
     OutputDebugString(buf);
+    fputs(buf, stderr);
 	va_end(va);
 }
 

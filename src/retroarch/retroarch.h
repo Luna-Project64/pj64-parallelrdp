@@ -211,7 +211,7 @@ typedef struct
 #define retro_assert(...) assert(__VA_ARGS__)
 #define RARCH_LOG(...) retro_log(RETRO_LOG_INFO, __VA_ARGS__)
 
-inline bool string_is_equal(const char* a, const char* b)
+static inline bool string_is_equal(const char* a, const char* b)
 {
     return (a && b) ? !strcmp(a, b) : false;
 }
