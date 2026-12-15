@@ -53,11 +53,11 @@ configure_file(${SRC_DIR}/git.h.in ${GEN_DIR}/git.h @ONLY)
 # TODO: Remove this garbage
 file(READ ${PRDP_DIR}/util/bitops.hpp PATCHED_BITOPS)
 string(REGEX REPLACE "#define __GNUC__[ \\t]*\r?\n" "" PATCHED_BITOPS "${PATCHED_BITOPS}")
-file(WRITE ${GEN_DIR}/overlay/bitops.hpp "${PATCHED_BITOPS}")
-file(WRITE ${GEN_DIR}/prdp.yaml
+file(CONFIGURE OUTPUT ${GEN_DIR}/overlay/bitops.hpp CONTENT "${PATCHED_BITOPS}" @ONLY NEWLINE_STYLE UNIX)
+file(CONFIGURE OUTPUT ${GEN_DIR}/prdp.yaml CONTENT
 "{ 'version': 0, 'roots': [
   { 'name': '${PRDP_DIR}/util', 'type': 'directory', 'contents': [
-    { 'name': 'bitops.hpp', 'type': 'file', 'external-contents': '${GEN_DIR}/overlay/bitops.hpp' } ] },] }\n")
+    { 'name': 'bitops.hpp', 'type': 'file', 'external-contents': '${GEN_DIR}/overlay/bitops.hpp' } ] },] }\n" @ONLY NEWLINE_STYLE UNIX)
 
 set(COMMON_COMPILE_OPTIONS
     -mssse3 -msse4.2
