@@ -1,21 +1,17 @@
 PJ64_PARALLEL_RDP_1.0 {
   global:
     CloseDLL;
-    DllAbout;
     DllConfig;
     GetDllInfo;
     LunaSaveConfig;
     LunaLoadConfig;
     LunaRegisterRenderWindowApi;
-    LunaRegisterThreadBoosterApi;
-    LunaSetSpStatus;
     PluginLoaded;
     RomClosed;
     SetSettingInfo;
     SetSettingInfo2;
     RomOpen;
     CaptureScreen;
-    DllTest;
     DrawScreen;
     ReadScreen;
     ChangeWindow;
@@ -30,7 +26,6 @@ PJ64_PARALLEL_RDP_1.0 {
     FBWrite;
     FBRead;
     FBGetFrameBufferInfo;
-    FBWList;
   local:
     *;
 };
