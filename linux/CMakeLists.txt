@@ -164,6 +164,7 @@ set(PLUGIN_SOURCES
     ${SRC_DIR}/spirv-cross/spirv_cross.cpp
     ${SRC_DIR}/spirv-cross/spirv_cross_parsed_ir.cpp
     ${SRC_DIR}/spirv-cross/spirv_parser.cpp
+    ${SRC_DIR}/screenshot/screenshot.cpp
 )
 
 set(RC_DIR ${SRC_DIR})

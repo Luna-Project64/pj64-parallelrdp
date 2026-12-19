@@ -3,6 +3,7 @@
 #include "inc/png.h"
 
 #include <stdlib.h>
+#include <stdint.h>
 #include <Windows.h>
 
 #include <string>
