@@ -319,7 +319,7 @@
     <ResourceCompile Include="src\config_gui_resources.rc" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="build\src\parallel-rdp-standalone.vcxproj">
+    <ProjectReference Include="parallel-rdp-standalone.vcxproj">
       <Project>{C3E0A06D-415A-3982-B1FF-B2BD873E20C4}</Project>
       <Name>parallel-rdp-standalone</Name>
     </ProjectReference>
@@ -329,6 +329,16 @@
     <ClInclude Include="src\screenshot\screenshot.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="GenerateGitHeader" BeforeTargets="ClCompile">
+    <Exec Command="git rev-parse HEAD" WorkingDirectory="$(ProjectDir)" ConsoleToMSBuild="true" StandardOutputImportance="low" ContinueOnError="true">
+      <Output TaskParameter="ConsoleOutput" PropertyName="GitHeadSha1" />
+      <Output TaskParameter="ExitCode" PropertyName="GitExitCode" />
+    </Exec>
+    <PropertyGroup>
+      <GitHeadSha1 Condition="'$(GitExitCode)' != '0'">unknown</GitHeadSha1>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(ProjectDir)src\git.h" Lines="#pragma once;#define GIT_HEAD_SHA1 &quot;$(GitHeadSha1)&quot;" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
 </Project>

@@ -4,6 +4,9 @@
 #include <shlwapi.h>
 #include <windows.h>
 #include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 extern char gPluginConfigDir[MAX_PATH];
 char ini_file[MAX_PATH] = { 0 };
