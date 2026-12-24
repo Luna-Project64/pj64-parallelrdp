@@ -2928,6 +2928,8 @@ bool vulkan_create_swapchain(gfx_ctx_vulkan_data_t* vk,
 
     vkGetPhysicalDeviceSurfaceFormatsKHR(vk->context.gpu,
         vk->vk_surface, &format_count, NULL);
+    if (format_count > ARRAY_SIZE(formats))
+        format_count = ARRAY_SIZE(formats);
     vkGetPhysicalDeviceSurfaceFormatsKHR(vk->context.gpu,
         vk->vk_surface, &format_count, formats);
 
@@ -2969,11 +2971,14 @@ bool vulkan_create_swapchain(gfx_ctx_vulkan_data_t* vk,
         {
             for (i = 0; i < format_count; i++)
             {
-                if (
+                if (formats[i].colorSpace == VK_COLOR_SPACE_SRGB_NONLINEAR_KHR && (
                     formats[i].format == VK_FORMAT_R8G8B8A8_UNORM ||
                     formats[i].format == VK_FORMAT_B8G8R8A8_UNORM ||
-                    formats[i].format == VK_FORMAT_A8B8G8R8_UNORM_PACK32)
+                    formats[i].format == VK_FORMAT_A8B8G8R8_UNORM_PACK32))
+                {
                     format = formats[i];
+                    break;
+                }
             }
         }
 
